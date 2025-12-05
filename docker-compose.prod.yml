@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  frontend-service:
+    build:
+      context: ./frontend/
+      dockerfile: ./Dockerfile
+      args:
+        VITE_USER_SERVICE_API_URL: "http://localhost:8765/user-service/api/v1"
+        VITE_WARE_HOUSE_SERVICE_API_URL: "http://localhost:8765/warehouse-service/api/v1"
+        VITE_CORE_SERVICE_API_URL: "http://localhost:8765/core-service/api/v1"
+    ports:
+      - "80:80"
+    restart: always
